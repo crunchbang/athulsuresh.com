@@ -1,0 +1,10 @@
+# Built by Hugo (locally via `make build`/`make serve`, and by Cloudflare Pages on deploy).
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Generated from articles/ and books/ by `go run ./cmd/blogsync sync`.
+/content/posts/
+/content/notes/*.md
+!/content/notes/_index.md
+/data/rated_books.json

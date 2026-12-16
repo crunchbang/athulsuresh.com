@@ -52,9 +52,11 @@ make serve
 make publish
 ```
 
-`make publish` runs tests and rebuilds the site.
+Publishing is a `git push` to `main`: Cloudflare Pages regenerates the Hugo content and builds the site on every push. Commit only the source (`articles/`, `static/`, templates); generated files are git-ignored.
+
+`make publish` runs tests and a local build, as an optional check before pushing.
 `make new-review` prefixes the title as `Book Review: ...` automatically and adds its `BOOK_AUTHOR` value as `book_author` in the front matter.
-`make new-note` creates a publishable note with an empty body. Write whatever you want to say, then run `make publish`.
+`make new-note` creates a publishable note with an empty body. Write whatever you want to say, then commit and push.
 
 Generate Hugo content from `articles/`:
 
@@ -96,7 +98,15 @@ make fetch-book-covers
 
 ## Generated Content
 
-`content/posts/` and the individual Markdown files in `content/notes/` are generated. Do not edit them manually. The Notes page introduction is hand-authored in `content/notes/_index.md`.
+`content/posts/`, the individual Markdown files in `content/notes/` and `data/rated_books.json` are generated and git-ignored, as is Hugo's `public/` output. Do not edit them manually. The Notes page introduction is hand-authored in `content/notes/_index.md`.
+
+## Deployment
+
+Cloudflare Pages (build system v3) builds every push to `main`:
+
+- Build command: `go run ./cmd/blogsync sync && hugo -b $CF_PAGES_URL`
+- Build output: `public`
+- Variables: `HUGO_VERSION` pins Hugo; `CF_PAGES_URL` is set to `https://athulsuresh.com`.
 
 The Hugo-only pages remain hand-authored:
 
