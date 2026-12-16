@@ -4,8 +4,8 @@
 {{- partial "home_info.html" . }}
 {{- end }}
 
-{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}
-{{- $pages = where $pages "Params.article_kind" "ne" "note" -}}
+{{- /* Everything published (essays, reviews and notes), newest first. */ -}}
+{{- $pages := where site.RegularPages "Params.article_kind" "in" (slice "essay" "review" "note") -}}
 
 <section class="home-latest">
   <h2>Latest</h2>
