@@ -40,40 +40,30 @@ Notes:
 
 Common workflows through `make`:
 
+Writing and publishing:
+
+```sh
+make new-note TITLE="What I learned"   # or new-post / new-review
+# write in articles/<slug>/index.md
+make serve                             # optional preview at http://localhost:1313
+make ship                              # publish
+```
+
+Publishing is a push to `main`: Cloudflare Pages regenerates the Hugo content and builds the site on every push. `make ship` runs `make check` (tests plus a local build), commits `articles/`, `books/` and `static/`, pulls in any commits made elsewhere (e.g. GitHub's web editor) and pushes. The commit message lists the changed articles; override it with `make ship MSG="..."`. It warns when a shipped post still has `draft = true`, since drafts aren't built.
+
+Committing and pushing by hand works just as well. Only commit source files; generated files are git-ignored.
+
+`make new-post` and `make new-review` start as drafts (`draft = true`); flip it to `false` when the post is ready. `make new-note` starts published.
+`make new-review` prefixes the title as `Book Review: ...` automatically and adds its `BOOK_AUTHOR` value as `book_author` in the front matter.
+
+Other commands:
+
 ```sh
 make help
-make new-post TITLE="My New Post"
-make new-note TITLE="What I learned"
-make new-review TITLE="Example Title" BOOK_AUTHOR="Author Name"
+make check               # tests + local build, no commit
+make sync                # regenerate content/ from articles/
 make import-goodreads
 make fetch-book-covers
-make build
-make serve
-make publish
-```
-
-Publishing is a `git push` to `main`: Cloudflare Pages regenerates the Hugo content and builds the site on every push. Commit only the source (`articles/`, `static/`, templates); generated files are git-ignored.
-
-`make publish` runs tests and a local build, as an optional check before pushing.
-`make new-review` prefixes the title as `Book Review: ...` automatically and adds its `BOOK_AUTHOR` value as `book_author` in the front matter.
-`make new-note` creates a publishable note with an empty body. Write whatever you want to say, then commit and push.
-
-Generate Hugo content from `articles/`:
-
-```sh
-env GOCACHE=/tmp/blog-gocache go run ./cmd/blogsync sync
-```
-
-Verify that the legacy Org source matches the Markdown articles:
-
-```sh
-env GOCACHE=/tmp/blog-gocache go run ./cmd/blogsync verify-org
-```
-
-Re-import the old Hugo-authored Markdown into `articles/`:
-
-```sh
-env GOCACHE=/tmp/blog-gocache go run ./cmd/blogsync import-legacy
 ```
 
 Import Goodreads reviews with non-empty `My Review` values into `articles/`:

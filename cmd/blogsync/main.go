@@ -27,12 +27,6 @@ func run(args []string) error {
 		return blogsync.FetchBookCovers(".")
 	case "import-goodreads":
 		return blogsync.ImportGoodreads(".", "")
-	case "import-legacy":
-		return blogsync.ImportLegacy(".")
-	case "generate":
-		return blogsync.GenerateHugoContent(".")
-	case "verify-org":
-		return blogsync.VerifyOrgParity(".")
 	default:
 		return fmt.Errorf("unknown command %q", command)
 	}

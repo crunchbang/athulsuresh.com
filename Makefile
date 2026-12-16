@@ -7,7 +7,7 @@ GOCACHE ?= /tmp/blog-gocache
 BLOGSYNC := env GOCACHE=$(GOCACHE) $(GO) run ./cmd/blogsync
 TODAY := $(shell date +%F)
 
-.PHONY: help test sync build serve publish import-goodreads fetch-book-covers import-legacy verify-org new-post new-note new-review
+.PHONY: help test sync build serve check ship import-goodreads fetch-book-covers new-post new-note new-review
 
 help:
 	@printf "Common workflows:\n"
@@ -16,11 +16,9 @@ help:
 	@printf "  make new-review TITLE='Book Title' BOOK_AUTHOR='Author Name'\n"
 	@printf "  make import-goodreads\n"
 	@printf "  make fetch-book-covers\n"
-	@printf "  make sync\n"
-	@printf "  make build\n"
-	@printf "  make serve\n"
-	@printf "  make publish\n"
-	@printf "  make test\n"
+	@printf "  make serve                 # preview at http://localhost:1313\n"
+	@printf "  make ship                  # check, commit and push to publish\n"
+	@printf "  make check                 # tests + local build, no commit\n"
 
 test:
 	@env GOCACHE=$(GOCACHE) $(GO) test ./...
@@ -34,7 +32,29 @@ build: sync
 serve: sync
 	@$(HUGO) server -D --disableFastRender
 
-publish: test build
+# Tests plus a full local build, to catch problems before pushing.
+check: test build
+
+# Publish: check, commit articles/, books/ and static/, then push to main.
+# Cloudflare Pages builds and deploys every push. MSG overrides the
+# commit message, which otherwise lists the changed articles.
+ship: check
+	@branch="$$(git rev-parse --abbrev-ref HEAD)"; \
+	if [[ "$$branch" != "main" ]]; then echo "On '$$branch'; switch to main to publish."; exit 1; fi; \
+	git add -- articles books static; \
+	if git diff --cached --quiet; then echo "Nothing new to publish."; exit 0; fi; \
+	for f in $$(git diff --cached --name-only --diff-filter=AM -- 'articles/*/index.md'); do \
+		if grep -q '^draft = true' "$$f"; then echo "Note: $$f is a draft (draft = true), so it won't appear on the site."; fi; \
+	done; \
+	msg="$(MSG)"; \
+	if [[ -z "$$msg" ]]; then \
+		slugs="$$(git diff --cached --name-only -- articles | cut -d/ -f2 | sort -u | paste -sd, - | sed 's/,/, /g')"; \
+		if [[ -n "$$slugs" ]]; then msg="Publish $$slugs"; else msg="Update site files"; fi; \
+	fi; \
+	git commit -q -m "$$msg" && \
+	git pull -q --rebase --autostash origin main && \
+	git push -q origin main && \
+	echo "Pushed: $$msg" && echo "Cloudflare is deploying it now."
 
 import-goodreads:
 	@$(BLOGSYNC) import-goodreads
@@ -42,12 +62,6 @@ import-goodreads:
 fetch-book-covers:
 	@$(BLOGSYNC) fetch-book-covers
 	@printf 'Manual cover: save the image as static/book-covers/<article-slug>.jpg\n'
-
-import-legacy:
-	@$(BLOGSYNC) import-legacy
-
-verify-org:
-	@$(BLOGSYNC) verify-org
 
 new-post:
 	@$(MAKE) _new-article ARTICLE_KIND=essay TITLE="$(TITLE)"
@@ -97,4 +111,4 @@ _new-article:
 	printf '+++\n\n' >> "$$file"; \
 	if [[ "$(ARTICLE_KIND)" != "note" ]]; then printf '%s\n' 'Start writing here.' >> "$$file"; fi; \
 	echo "Created $$file"; \
-	echo "Next steps: edit $$file && make publish"
+	echo "Next steps: write in $$file, then make ship"

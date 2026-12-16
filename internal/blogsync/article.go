@@ -5,8 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"html"
-	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -49,58 +47,9 @@ type ArticleMeta struct {
 }
 
 var (
-	errNoFrontMatter  = errors.New("missing front matter")
-	numericPrefixExpr = regexp.MustCompile(`^\d+-`)
-	mdLinkExpr        = regexp.MustCompile(`\[(.*?)\]\((.*?)\)`)
-	orgLinkExpr       = regexp.MustCompile(`\[\[(.*?)\]\[(.*?)\]\]`)
-	orgHeadingExpr    = regexp.MustCompile(`(?m)^\*+\s+`)
-	punctExpr         = regexp.MustCompile(`[^a-z0-9]+`)
+	errNoFrontMatter = errors.New("missing front matter")
+	punctExpr        = regexp.MustCompile(`[^a-z0-9]+`)
 )
-
-func ImportLegacy(root string) error {
-	articlesDir := filepath.Join(root, "articles")
-	if err := os.MkdirAll(articlesDir, 0o755); err != nil {
-		return err
-	}
-
-	legacyFiles := []string{}
-	for _, dir := range []string{
-		filepath.Join(root, "content", "posts"),
-		filepath.Join(root, "content", "books"),
-	} {
-		entries, err := os.ReadDir(dir)
-		if err != nil {
-			if errors.Is(err, fs.ErrNotExist) {
-				continue
-			}
-			return err
-		}
-		for _, entry := range entries {
-			if entry.IsDir() || filepath.Ext(entry.Name()) != ".md" {
-				continue
-			}
-			legacyFiles = append(legacyFiles, filepath.Join(dir, entry.Name()))
-		}
-	}
-	sort.Strings(legacyFiles)
-
-	for _, legacyFile := range legacyFiles {
-		article, err := readLegacyArticle(legacyFile)
-		if err != nil {
-			return fmt.Errorf("read legacy article %s: %w", legacyFile, err)
-		}
-		targetDir := filepath.Join(articlesDir, article.Meta.ID)
-		if err := os.MkdirAll(targetDir, 0o755); err != nil {
-			return err
-		}
-		targetFile := filepath.Join(targetDir, "index.md")
-		if err := os.WriteFile(targetFile, []byte(renderSourceArticle(article)), 0o644); err != nil {
-			return err
-		}
-	}
-
-	return nil
-}
 
 func GenerateHugoContent(root string) error {
 	articles, err := loadArticles(root)
@@ -337,28 +286,6 @@ func renderHugoArticle(article Article) string {
 	return buf.String()
 }
 
-func readLegacyArticle(path string) (Article, error) {
-	article, err := parseArticleFile(path)
-	if err != nil {
-		return Article{}, err
-	}
-
-	filename := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
-	slug := numericPrefixExpr.ReplaceAllString(filename, "")
-	kind := "essay"
-	if strings.Contains(path, string(filepath.Separator)+"books"+string(filepath.Separator)) {
-		kind = "review"
-	}
-
-	article.Meta.ID = slug
-	article.Meta.Slug = slug
-	article.Meta.Kind = kind
-	if len(article.Meta.Author) == 0 {
-		article.Meta.Author = []string{"Athul Suresh"}
-	}
-	return article, nil
-}
-
 func validateArticles(articles []Article) error {
 	ids := map[string]string{}
 	slugs := map[string]string{}
@@ -382,24 +309,6 @@ func validateArticles(articles []Article) error {
 		slugs[article.Meta.Slug] = article.Meta.Title
 	}
 	return nil
-}
-
-func normalizeMarkdown(input string) string {
-	text := orgLinkExpr.ReplaceAllString(input, "$2")
-	text = mdLinkExpr.ReplaceAllString(text, "$1")
-	text = orgHeadingExpr.ReplaceAllString(text, "")
-	replacer := strings.NewReplacer(
-		"`", " ",
-		"*", " ",
-		"_", " ",
-		"~", " ",
-		"#", " ",
-	)
-	text = replacer.Replace(text)
-	text = html.UnescapeString(text)
-	text = strings.ToLower(text)
-	text = punctExpr.ReplaceAllString(text, " ")
-	return strings.Join(strings.Fields(text), " ")
 }
 
 func trimQuotes(value string) string {

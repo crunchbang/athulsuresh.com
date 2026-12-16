@@ -8,27 +8,6 @@ import (
 	"testing"
 )
 
-func TestNormalizeMarkdown(t *testing.T) {
-	orgBody := `*** Background
-Check it [[https://example.com][out]] if you haven't already. ~code~ and *bold* and &amp; entities.`
-	mdBody := `## Background
-Check it [out](https://example.com) if you haven't already. ` + "`code`" + ` and **bold** and & entities.`
-
-	if got, want := normalizeMarkdown(orgBody), normalizeMarkdown(mdBody); got != want {
-		t.Fatalf("normalized text mismatch\norg: %s\nmd:  %s", got, want)
-	}
-}
-
-func TestParseOrgHeadingTitle(t *testing.T) {
-	title, tags := parseOrgHeadingTitle("Hello World :life:notes:")
-	if title != "Hello World" {
-		t.Fatalf("unexpected title %q", title)
-	}
-	if len(tags) != 2 || tags[0] != "life" || tags[1] != "notes" {
-		t.Fatalf("unexpected tags %#v", tags)
-	}
-}
-
 func TestParseSimpleTOML(t *testing.T) {
 	meta, err := parseSimpleTOML(`title = "Hello"
 author = ["Athul Suresh"]
