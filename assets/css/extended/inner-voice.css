@@ -1,0 +1,14 @@
+/* Inner voice: ==highlighted== reflections and open questions in notes and posts. */
+
+.post-content mark {
+  background: rgba(250, 204, 21, 0.28);
+  color: inherit;
+  padding: 0.05em 0.25em;
+  border-radius: 0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.dark .post-content mark {
+  background: rgba(250, 204, 21, 0.2);
+}

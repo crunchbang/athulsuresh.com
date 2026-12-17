@@ -24,6 +24,10 @@ path = "github.com/adityatelange/hugo-PaperMod"
 [markup.goldmark.renderer]
 unsafe = true
 
+# ==text== renders as <mark>, matching Obsidian's highlight syntax.
+[markup.goldmark.extensions.extras.mark]
+enable = true
+
 [params]
 DateFormat = "2006-01-02"
 ShowBreadCrumbs = true
