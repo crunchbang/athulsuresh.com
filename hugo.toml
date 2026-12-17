@@ -39,6 +39,7 @@ social = true
 socialIcons = [
   {name = "github", url = "https://github.com/crunchbang"},
   {name = "goodreads", url = "https://www.goodreads.com/user/show/22839574-athul-suresh"},
+  {name = "x", url = "https://x.com/hashb42"},
   {name = "rss", url = "index.xml"},
 ]
 
