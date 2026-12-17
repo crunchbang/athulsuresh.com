@@ -29,8 +29,12 @@ sync:
 build: sync
 	@$(HUGO) --cleanDestinationDir
 
+# Also re-syncs articles/ and books/ into content/ on every edit, so the
+# browser reloads as you write.
 serve: sync
-	@$(HUGO) server -D --disableFastRender
+	@$(BLOGSYNC) watch & watcher=$$!; \
+	trap 'kill $$watcher 2>/dev/null' EXIT INT TERM; \
+	$(HUGO) server -D --disableFastRender
 
 # Tests plus a full local build, to catch problems before pushing.
 check: test build

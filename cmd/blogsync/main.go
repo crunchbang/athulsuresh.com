@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"time"
 
 	"github.com/crunchbang/athulsuresh.com/internal/blogsync"
 )
@@ -23,6 +24,8 @@ func run(args []string) error {
 	switch command {
 	case "sync":
 		return blogsync.Sync(".")
+	case "watch":
+		return blogsync.Watch(".", 500*time.Millisecond)
 	case "fetch-book-covers":
 		return blogsync.FetchBookCovers(".")
 	case "import-goodreads":
