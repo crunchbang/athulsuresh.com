@@ -4,4 +4,4 @@ layout: "archives"
 summary: archives
 ---
 
-All of the essays!
+Half Chewed Thoughts.

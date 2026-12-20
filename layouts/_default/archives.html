@@ -5,8 +5,8 @@
   {{- with .Content }}<div class="post-description">{{ . }}</div>{{ end }}
 </header>
 
-{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}
-{{- $pages = where $pages "Params.article_kind" "essay" -}}
+{{- /* Essays and notes together; book reviews live on /books/. */ -}}
+{{- $pages := where site.RegularPages "Params.article_kind" "in" (slice "essay" "note") -}}
 {{- range $pages.GroupByPublishDate "2006" }}
 {{- if ne .Key "0001" }}
 <div class="archive-year">
