@@ -14,6 +14,7 @@ title = "Bug Story: It's not you, it's the environment"
 author = ["Athul Suresh"]
 date = "2020-05-03"
 slug = "bug-ttl"
+url = "/posts/bug-ttl/"
 article_kind = "essay"
 tags = ["life"]
 draft = false
@@ -26,15 +27,17 @@ Required fields:
 - `title`
 - `date`
 - `slug`
+- `url`
 - `article_kind`
 
 Notes:
 
 - `id` is the stable internal identifier.
-- `slug` controls the public URL and should not change after publishing.
+- `url` is the article's public URL, spelled out in full so it never changes as a side effect of layout, section or tooling changes. `make new-*` fills it in: `/notes/<slug>/` for notes, `/posts/<slug>/` for essays and reviews. Never change it after publishing.
 - `article_kind` is `essay`, `note`, or `review`.
-- Essays and reviews are published under `/posts/<slug>/`.
-- Notes are provisional workbench writing published under `/notes/<slug>/`. They have their own index and RSS feed and do not appear on the curated home page, archive, or posts feed.
+- The home page and archive list essays and notes together; reviews appear on `/books/`.
+
+Published URLs never change. `published-urls.txt` records every URL the site has published (pages and feeds, not pagination). `make check` fails if any of them is missing from the build, and `make ship` adds new ones. If removing a URL really is intentional, delete its line from that file.
 
 ## Commands
 
@@ -49,7 +52,7 @@ make serve                             # optional preview at http://localhost:13
 make ship                              # publish
 ```
 
-Publishing is a push to `main`: Cloudflare Pages regenerates the Hugo content and builds the site on every push. `make ship` runs `make check` (tests plus a local build), commits `articles/`, `books/` and `static/`, pulls in any commits made elsewhere (e.g. GitHub's web editor) and pushes. The commit message lists the changed articles; override it with `make ship MSG="..."`. It warns when a shipped post still has `draft = true`, since drafts aren't built.
+Publishing is a push to `main`: Cloudflare Pages regenerates the Hugo content and builds the site on every push. `make ship` runs `make check` (tests plus a local build), records new URLs in `published-urls.txt`, commits `articles/`, `books/`, `static/` and that file, pulls in any commits made elsewhere (e.g. GitHub's web editor) and pushes. The commit message lists the changed articles; override it with `make ship MSG="..."`. It warns when a shipped post still has `draft = true`, since drafts aren't built.
 
 Committing and pushing by hand works just as well. Only commit source files; generated files are git-ignored.
 
@@ -60,7 +63,7 @@ Other commands:
 
 ```sh
 make help
-make check               # tests + local build, no commit
+make check               # tests + local build + published-URL check, no commit
 make sync                # regenerate content/ from articles/
 make import-goodreads
 make fetch-book-covers

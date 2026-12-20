@@ -4,6 +4,7 @@ title = "A Tale Of Two DBs"
 author = ["Athul Suresh"]
 date = "2020-07-23"
 slug = "tale-of-two-dbs"
+url = "/posts/tale-of-two-dbs/"
 article_kind = "essay"
 draft = false
 +++

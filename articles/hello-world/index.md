@@ -4,6 +4,7 @@ title = "Hello World"
 author = ["Athul Suresh"]
 date = "2020-05-03"
 slug = "hello-world"
+url = "/posts/hello-world/"
 article_kind = "essay"
 tags = ["life"]
 draft = false

@@ -4,6 +4,7 @@ title = "Book Review: You Deserve Each Other (You Deserve Each Other, #1)"
 author = ["Athul Suresh"]
 date = "2020-08-14"
 slug = "book-review-you-deserve-each-other"
+url = "/posts/book-review-you-deserve-each-other/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

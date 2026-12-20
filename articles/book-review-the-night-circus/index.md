@@ -4,6 +4,7 @@ title = "Book Review: The Night Circus"
 author = ["Athul Suresh"]
 date = "2020-06-09"
 slug = "book-review-the-night-circus"
+url = "/posts/book-review-the-night-circus/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

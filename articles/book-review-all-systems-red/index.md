@@ -4,6 +4,7 @@ title = "Book Review: All Systems Red (The Murderbot Diaries, #1)"
 author = ["Athul Suresh"]
 date = "2020-02-29"
 slug = "book-review-all-systems-red"
+url = "/posts/book-review-all-systems-red/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

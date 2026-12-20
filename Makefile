@@ -36,16 +36,20 @@ serve: sync
 	trap 'kill $$watcher 2>/dev/null' EXIT INT TERM; \
 	$(HUGO) server -D --disableFastRender
 
-# Tests plus a full local build, to catch problems before pushing.
+# Tests plus a full local build, to catch problems before pushing. Also fails
+# if any URL in published-urls.txt has disappeared: published URLs never change.
 check: test build
+	@$(BLOGSYNC) check-urls
 
-# Publish: check, commit articles/, books/ and static/, then push to main.
+# Publish: check, record new URLs, commit articles/, books/, static/ and
+# published-urls.txt, then push to main.
 # Cloudflare Pages builds and deploys every push. MSG overrides the
 # commit message, which otherwise lists the changed articles.
 ship: check
 	@branch="$$(git rev-parse --abbrev-ref HEAD)"; \
 	if [[ "$$branch" != "main" ]]; then echo "On '$$branch'; switch to main to publish."; exit 1; fi; \
-	git add -- articles books static; \
+	$(BLOGSYNC) record-urls || exit 1; \
+	git add -- articles books static published-urls.txt; \
 	if git diff --cached --quiet; then echo "Nothing new to publish."; exit 0; fi; \
 	for f in $$(git diff --cached --name-only --diff-filter=AM -- 'articles/*/index.md'); do \
 		if grep -q '^draft = true' "$$f"; then echo "Note: $$f is a draft (draft = true), so it won't appear on the site."; fi; \
@@ -109,6 +113,8 @@ _new-article:
 	printf 'author = ["Athul Suresh"]\n' >> "$$file"; \
 	printf 'date = "%s"\n' "$(TODAY)" >> "$$file"; \
 	printf 'slug = "%s"\n' "$$slug" >> "$$file"; \
+	if [[ "$(ARTICLE_KIND)" == "note" ]]; then url="/notes/$$slug/"; else url="/posts/$$slug/"; fi; \
+	printf 'url = "%s"\n' "$$url" >> "$$file"; \
 	printf 'article_kind = "%s"\n' "$(ARTICLE_KIND)" >> "$$file"; \
 	if [[ "$(ARTICLE_KIND)" == "review" ]]; then printf 'book_author = "%s"\n' "$(BOOK_AUTHOR)" >> "$$file"; fi; \
 	printf 'draft = %s\n' "$${DRAFT:-true}" >> "$$file"; \

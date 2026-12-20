@@ -4,6 +4,7 @@ title = "Book Review: The Dutch House"
 author = ["Athul Suresh"]
 date = "2025-11-28"
 slug = "book-review-the-dutch-house"
+url = "/posts/book-review-the-dutch-house/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

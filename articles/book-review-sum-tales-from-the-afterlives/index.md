@@ -4,6 +4,7 @@ title = "Book Review: Sum: Tales from the Afterlives"
 author = ["Athul Suresh"]
 date = "2020-01-01"
 slug = "book-review-sum-tales-from-the-afterlives"
+url = "/posts/book-review-sum-tales-from-the-afterlives/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

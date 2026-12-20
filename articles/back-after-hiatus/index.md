@@ -4,6 +4,7 @@ title = "Back After A Hiatus"
 author = ["Athul Suresh"]
 date = "2021-06-03"
 slug = "back-after-hiatus"
+url = "/posts/back-after-hiatus/"
 article_kind = "essay"
 draft = false
 +++

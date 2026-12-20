@@ -4,6 +4,7 @@ title = "Book Review: East of Eden"
 author = ["Athul Suresh"]
 date = "2020-07-31"
 slug = "book-review-east-of-eden"
+url = "/posts/book-review-east-of-eden/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

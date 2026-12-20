@@ -30,7 +30,7 @@ draft = false`)
 func TestValidateNoteAndRenderURL(t *testing.T) {
 	article := Article{Meta: ArticleMeta{
 		ID: "small-discovery", Title: "A small discovery", Date: "2026-09-15",
-		Slug: "small-discovery", Kind: "note",
+		Slug: "small-discovery", URL: "/notes/small-discovery/", Kind: "note",
 	}}
 	if err := validateArticles([]Article{article}); err != nil {
 		t.Fatalf("validate note: %v", err)
@@ -163,5 +163,65 @@ func TestImportGoodreads(t *testing.T) {
 
 	if err := ImportGoodreads(root, csvPath); err != nil {
 		t.Fatalf("expected idempotent re-import, got %v", err)
+	}
+}
+
+func TestValidateArticlesRequiresStableURL(t *testing.T) {
+	note := func(id, url string) Article {
+		return Article{Meta: ArticleMeta{ID: id, Title: id, Date: "2026-12-20", Slug: id, URL: url, Kind: "note"}}
+	}
+	cases := map[string][]Article{
+		"missing url":       {note("a", "")},
+		"no leading slash":  {note("a", "notes/a/")},
+		"no trailing slash": {note("a", "/notes/a")},
+		"duplicate url":     {note("a", "/notes/a/"), note("b", "/notes/a/")},
+	}
+	for name, articles := range cases {
+		if err := validateArticles(articles); err == nil {
+			t.Errorf("%s: expected a validation error", name)
+		}
+	}
+	if err := validateArticles([]Article{note("a", "/notes/a/"), note("b", "/posts/b/")}); err != nil {
+		t.Fatalf("valid urls rejected: %v", err)
+	}
+}
+
+func TestPublishedURLsRecordAndCheck(t *testing.T) {
+	root := t.TempDir()
+	writePage := func(rel string) {
+		path := filepath.Join(root, "public", rel)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte("x"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	writePage("index.html")
+	writePage("index.xml")
+	writePage("notes/a/index.html")
+	writePage("posts/page/2/index.html")
+	writePage("book-covers/a.jpg")
+
+	if err := RecordURLs(root); err != nil {
+		t.Fatalf("record: %v", err)
+	}
+	got, err := readPublishedURLs(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := "/ /index.xml /notes/a/"; strings.Join(got, " ") != want {
+		t.Fatalf("recorded %q, want %q", strings.Join(got, " "), want)
+	}
+	if err := CheckURLs(root); err != nil {
+		t.Fatalf("check after record: %v", err)
+	}
+
+	if err := os.RemoveAll(filepath.Join(root, "public", "notes", "a")); err != nil {
+		t.Fatal(err)
+	}
+	err = CheckURLs(root)
+	if err == nil || !strings.Contains(err.Error(), "/notes/a/") {
+		t.Fatalf("expected missing /notes/a/ error, got %v", err)
 	}
 }

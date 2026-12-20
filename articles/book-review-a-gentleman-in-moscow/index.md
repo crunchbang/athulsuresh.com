@@ -4,6 +4,7 @@ title = "Book Review: A Gentleman in Moscow"
 author = ["Athul Suresh"]
 date = "2020-12-21"
 slug = "book-review-a-gentleman-in-moscow"
+url = "/posts/book-review-a-gentleman-in-moscow/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

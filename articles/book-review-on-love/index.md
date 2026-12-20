@@ -4,6 +4,7 @@ title = "Book Review: On Love"
 author = ["Athul Suresh"]
 date = "2016-04-03"
 slug = "book-review-on-love"
+url = "/posts/book-review-on-love/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

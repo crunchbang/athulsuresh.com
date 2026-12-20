@@ -4,6 +4,7 @@ title = "Book Review: Breakfast of Champions"
 author = ["Athul Suresh"]
 date = "2014-10-06"
 slug = "book-review-breakfast-of-champions"
+url = "/posts/book-review-breakfast-of-champions/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

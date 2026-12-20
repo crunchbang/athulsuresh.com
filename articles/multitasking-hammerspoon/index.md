@@ -4,6 +4,7 @@ title = "Faster Multitasking with Hammerspoon"
 author = ["Athul Suresh"]
 date = "2021-07-11"
 slug = "multitasking-hammerspoon"
+url = "/posts/multitasking-hammerspoon/"
 article_kind = "essay"
 draft = false
 +++

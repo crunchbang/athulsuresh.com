@@ -4,6 +4,7 @@ title = "Book Review: The Phoenix Project: A Novel About IT, DevOps, and Helping
 author = ["Athul Suresh"]
 date = "2020-06-05"
 slug = "book-review-the-phoenix-project-a-novel-about-it-devops-and-helping-your-business-win"
+url = "/posts/book-review-the-phoenix-project-a-novel-about-it-devops-and-helping-your-business-win/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

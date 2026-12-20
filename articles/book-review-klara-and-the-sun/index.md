@@ -4,6 +4,7 @@ title = "Book Review: Klara and the Sun"
 author = ["Athul Suresh"]
 date = "2026-03-21"
 slug = "book-review-klara-and-the-sun"
+url = "/posts/book-review-klara-and-the-sun/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

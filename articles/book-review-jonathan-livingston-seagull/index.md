@@ -4,6 +4,7 @@ title = "Book Review: Jonathan Livingston Seagull"
 author = ["Athul Suresh"]
 date = "2020-06-14"
 slug = "book-review-jonathan-livingston-seagull"
+url = "/posts/book-review-jonathan-livingston-seagull/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

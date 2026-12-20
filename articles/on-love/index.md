@@ -4,6 +4,7 @@ title = "On Love"
 author = ["Athul Suresh"]
 date = "2016-04-03"
 slug = "on-love"
+url = "/posts/on-love/"
 article_kind = "review"
 draft = false
 +++

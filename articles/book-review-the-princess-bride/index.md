@@ -4,6 +4,7 @@ title = "Book Review: The Princess Bride"
 author = ["Athul Suresh"]
 date = "2016-06-02"
 slug = "book-review-the-princess-bride"
+url = "/posts/book-review-the-princess-bride/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

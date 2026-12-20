@@ -4,6 +4,7 @@ title = "Book Review: A Short Stay in Hell"
 author = ["Athul Suresh"]
 date = "2025-03-25"
 slug = "book-review-a-short-stay-in-hell"
+url = "/posts/book-review-a-short-stay-in-hell/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

@@ -6,6 +6,7 @@ book_author = "Manucher Farmanfarmaian"
 goodreads_rating = "5"
 date = "2026-07-21"
 slug = "book-review-blood-and-oil"
+url = "/posts/book-review-blood-and-oil/"
 article_kind = "review"
 draft = false
 +++

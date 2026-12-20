@@ -4,6 +4,7 @@ title = "Book Review: The End of the Affair"
 author = ["Athul Suresh"]
 date = "2025-05-01"
 slug = "book-review-the-end-of-the-affair"
+url = "/posts/book-review-the-end-of-the-affair/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

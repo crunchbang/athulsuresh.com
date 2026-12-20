@@ -4,6 +4,7 @@ title = "Sneaky Defers In Go"
 author = ["Athul Suresh"]
 date = "2021-07-06"
 slug = "sneaky-defers-in-go"
+url = "/posts/sneaky-defers-in-go/"
 article_kind = "essay"
 tags = ["go"]
 draft = false

@@ -4,6 +4,7 @@ title = "Book Review: The Invisible Life of Addie LaRue"
 author = ["Athul Suresh"]
 date = "2021-05-05"
 slug = "book-review-the-invisible-life-of-addie-larue"
+url = "/posts/book-review-the-invisible-life-of-addie-larue/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

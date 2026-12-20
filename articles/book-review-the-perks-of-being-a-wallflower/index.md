@@ -4,6 +4,7 @@ title = "Book Review: The Perks of Being a Wallflower"
 author = ["Athul Suresh"]
 date = "2022-12-26"
 slug = "book-review-the-perks-of-being-a-wallflower"
+url = "/posts/book-review-the-perks-of-being-a-wallflower/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

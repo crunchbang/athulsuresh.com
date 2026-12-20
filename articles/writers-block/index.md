@@ -4,6 +4,7 @@ title = "Writer's Block"
 author = ["Athul Suresh"]
 date = "2021-07-04"
 slug = "writers-block"
+url = "/posts/writers-block/"
 article_kind = "essay"
 draft = false
 +++

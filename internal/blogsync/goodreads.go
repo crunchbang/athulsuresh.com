@@ -208,6 +208,7 @@ func goodreadsRowToArticle(row GoodreadsRow, reservedSlugs map[string]string) (A
 			Author:                           []string{"Athul Suresh"},
 			Date:                             date,
 			Slug:                             slug,
+			URL:                              "/posts/" + slug + "/",
 			Kind:                             "review",
 			Draft:                            false,
 			OriginalSource:                   "Goodreads",

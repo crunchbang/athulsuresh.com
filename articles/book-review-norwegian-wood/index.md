@@ -4,6 +4,7 @@ title = "Book Review: Norwegian Wood"
 author = ["Athul Suresh"]
 date = "2018-11-27"
 slug = "book-review-norwegian-wood"
+url = "/posts/book-review-norwegian-wood/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

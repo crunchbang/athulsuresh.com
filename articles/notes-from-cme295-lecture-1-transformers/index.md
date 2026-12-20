@@ -4,6 +4,7 @@ title = "Notes from CME295 Lecture 1 - Transformers"
 author = ["Athul Suresh"]
 date = "2026-12-17"
 slug = "notes-from-cme295-lecture-1-transformers"
+url = "/notes/notes-from-cme295-lecture-1-transformers/"
 article_kind = "note"
 draft = false
 +++

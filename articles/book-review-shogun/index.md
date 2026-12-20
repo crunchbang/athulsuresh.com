@@ -4,6 +4,7 @@ title = "Book Review: Shōgun (Asian Saga, #1)"
 author = ["Athul Suresh"]
 date = "2020-02-28"
 slug = "book-review-shogun"
+url = "/posts/book-review-shogun/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

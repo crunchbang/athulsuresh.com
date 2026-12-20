@@ -4,6 +4,7 @@ title = "Book Review: My Man Jeeves (Jeeves, #1)"
 author = ["Athul Suresh"]
 date = "2015-01-15"
 slug = "book-review-my-man-jeeves"
+url = "/posts/book-review-my-man-jeeves/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

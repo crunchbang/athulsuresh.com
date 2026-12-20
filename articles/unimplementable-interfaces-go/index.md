@@ -4,6 +4,7 @@ title = "Un-implementable Interfaces In Go"
 author = ["Athul Suresh"]
 date = "2021-05-07"
 slug = "unimplementable-interfaces-go"
+url = "/posts/unimplementable-interfaces-go/"
 article_kind = "essay"
 tags = ["go"]
 draft = false

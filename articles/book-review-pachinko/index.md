@@ -4,6 +4,7 @@ title = "Book Review: Pachinko"
 author = ["Athul Suresh"]
 date = "2025-01-08"
 slug = "book-review-pachinko"
+url = "/posts/book-review-pachinko/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

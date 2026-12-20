@@ -4,6 +4,7 @@ title = "Book Review: Can't Hurt Me: Master Your Mind and Defy the Odds"
 author = ["Athul Suresh"]
 date = "2020-01-01"
 slug = "book-review-can-t-hurt-me-master-your-mind-and-defy-the-odds"
+url = "/posts/book-review-can-t-hurt-me-master-your-mind-and-defy-the-odds/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

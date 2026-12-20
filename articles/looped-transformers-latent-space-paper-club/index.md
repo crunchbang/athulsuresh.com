@@ -4,6 +4,7 @@ title = "Looped Transformers - Latent Space Paper Club"
 author = ["Athul Suresh"]
 date = "2026-12-16"
 slug = "looped-transformers-latent-space-paper-club"
+url = "/notes/looped-transformers-latent-space-paper-club/"
 article_kind = "note"
 draft = false
 +++

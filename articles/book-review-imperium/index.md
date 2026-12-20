@@ -4,6 +4,7 @@ title = "Book Review: Imperium (Cicero, #1)"
 author = ["Athul Suresh"]
 date = "2020-12-26"
 slug = "book-review-imperium"
+url = "/posts/book-review-imperium/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

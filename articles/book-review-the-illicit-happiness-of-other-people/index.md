@@ -4,6 +4,7 @@ title = "Book Review: The Illicit Happiness of Other People"
 author = ["Athul Suresh"]
 date = "2020-09-26"
 slug = "book-review-the-illicit-happiness-of-other-people"
+url = "/posts/book-review-the-illicit-happiness-of-other-people/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

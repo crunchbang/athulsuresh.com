@@ -4,6 +4,7 @@ title = "Book Review: Small Things Like These"
 author = ["Athul Suresh"]
 date = "2025-03-23"
 slug = "book-review-small-things-like-these"
+url = "/posts/book-review-small-things-like-these/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

@@ -4,6 +4,7 @@ title = "Wrong Tool For The Job: Concurrent Queues with Aerospike"
 author = ["Athul Suresh"]
 date = "2020-05-16"
 slug = "wrong-tool"
+url = "/posts/wrong-tool/"
 article_kind = "essay"
 draft = false
 +++

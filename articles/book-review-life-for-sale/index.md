@@ -4,6 +4,7 @@ title = "Book Review: Life for Sale"
 author = ["Athul Suresh"]
 date = "2022-12-05"
 slug = "book-review-life-for-sale"
+url = "/posts/book-review-life-for-sale/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

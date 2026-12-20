@@ -4,6 +4,7 @@ title = "Book Review: How Innovation Works: Serendipity, Energy and the Saving o
 author = ["Athul Suresh"]
 date = "2020-10-03"
 slug = "book-review-how-innovation-works-serendipity-energy-and-the-saving-of-time"
+url = "/posts/book-review-how-innovation-works-serendipity-energy-and-the-saving-of-time/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

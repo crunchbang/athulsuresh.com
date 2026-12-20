@@ -4,6 +4,7 @@ title = "Book Review: Normal People"
 author = ["Athul Suresh"]
 date = "2021-07-02"
 slug = "book-review-normal-people"
+url = "/posts/book-review-normal-people/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

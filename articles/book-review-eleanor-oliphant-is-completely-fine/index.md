@@ -4,6 +4,7 @@ title = "Book Review: Eleanor Oliphant Is Completely Fine"
 author = ["Athul Suresh"]
 date = "2026-03-10"
 slug = "book-review-eleanor-oliphant-is-completely-fine"
+url = "/posts/book-review-eleanor-oliphant-is-completely-fine/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

@@ -4,6 +4,7 @@ title = "Book Review: Rogue Protocol (The Murderbot Diaries, #3)"
 author = ["Athul Suresh"]
 date = "2020-03-09"
 slug = "book-review-rogue-protocol"
+url = "/posts/book-review-rogue-protocol/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

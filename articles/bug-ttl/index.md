@@ -4,6 +4,7 @@ title = "Bug Story: It's not you, it's the environment"
 author = ["Athul Suresh"]
 date = "2020-05-03"
 slug = "bug-ttl"
+url = "/posts/bug-ttl/"
 article_kind = "essay"
 draft = false
 +++

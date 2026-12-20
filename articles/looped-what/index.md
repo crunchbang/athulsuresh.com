@@ -4,6 +4,7 @@ title = "Looped What?"
 author = ["Athul Suresh"]
 date = "2026-11-27"
 slug = "looped-what"
+url = "/notes/looped-what/"
 article_kind = "note"
 draft = false
 +++

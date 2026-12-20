@@ -4,6 +4,7 @@ title = "Book Review: The Eye of the World (The Wheel of Time, #1)"
 author = ["Athul Suresh"]
 date = "2020-09-13"
 slug = "book-review-the-eye-of-the-world"
+url = "/posts/book-review-the-eye-of-the-world/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

@@ -4,6 +4,7 @@ title = "Delivery Networks and Memory Hierarchies"
 author = ["Athul Suresh"]
 date = "2026-12-18"
 slug = "delivery-networks-and-memory-hierarchies"
+url = "/notes/delivery-networks-and-memory-hierarchies/"
 article_kind = "note"
 draft = false
 +++

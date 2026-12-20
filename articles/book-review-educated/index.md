@@ -4,6 +4,7 @@ title = "Book Review: Educated"
 author = ["Athul Suresh"]
 date = "2022-04-06"
 slug = "book-review-educated"
+url = "/posts/book-review-educated/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

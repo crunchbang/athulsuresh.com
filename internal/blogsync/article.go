@@ -23,6 +23,7 @@ type ArticleMeta struct {
 	Author                           []string
 	Date                             string
 	Slug                             string
+	URL                              string
 	Kind                             string
 	BookStatus                       string
 	Tags                             []string
@@ -199,6 +200,8 @@ func parseSimpleTOML(frontMatter string) (ArticleMeta, error) {
 			meta.Date = trimQuotes(value)
 		case "slug":
 			meta.Slug = trimQuotes(value)
+		case "url":
+			meta.URL = trimQuotes(value)
 		case "kind", "article_kind":
 			meta.Kind = trimQuotes(value)
 		case "book_status":
@@ -289,6 +292,7 @@ func renderHugoArticle(article Article) string {
 func validateArticles(articles []Article) error {
 	ids := map[string]string{}
 	slugs := map[string]string{}
+	urls := map[string]string{}
 	for _, article := range articles {
 		if article.Meta.ID == "" || article.Meta.Title == "" || article.Meta.Date == "" || article.Meta.Slug == "" {
 			return fmt.Errorf("article %q is missing required metadata", article.Meta.Title)
@@ -305,8 +309,21 @@ func validateArticles(articles []Article) error {
 		if previous, ok := slugs[article.Meta.Slug]; ok {
 			return fmt.Errorf("duplicate article slug %q in %s and %s", article.Meta.Slug, previous, article.Meta.Title)
 		}
+		// The URL is spelled out in each article so it can never change as a
+		// side effect of layout, section or tooling changes.
+		url := article.Meta.URL
+		if url == "" {
+			return fmt.Errorf("article %q is missing url (for example url = \"/notes/%s/\")", article.Meta.ID, article.Meta.Slug)
+		}
+		if !strings.HasPrefix(url, "/") || !strings.HasSuffix(url, "/") {
+			return fmt.Errorf("article %q has url %q; it must start and end with /", article.Meta.ID, url)
+		}
+		if previous, ok := urls[url]; ok {
+			return fmt.Errorf("duplicate article url %q in %s and %s", url, previous, article.Meta.Title)
+		}
 		ids[article.Meta.ID] = article.Meta.Title
 		slugs[article.Meta.Slug] = article.Meta.Title
+		urls[url] = article.Meta.Title
 	}
 	return nil
 }
@@ -362,6 +379,7 @@ func writeArticleMeta(buf *bytes.Buffer, meta ArticleMeta) {
 	}
 	writeStringField(buf, "date", meta.Date)
 	writeStringField(buf, "slug", meta.Slug)
+	writeOptionalStringField(buf, "url", meta.URL)
 	writeStringField(buf, "article_kind", meta.Kind)
 	if len(meta.Tags) > 0 {
 		writeArrayField(buf, "tags", meta.Tags)
@@ -413,7 +431,6 @@ func writeHugoMeta(buf *bytes.Buffer, meta ArticleMeta) {
 	hugoMeta.Author = defaultAuthor(meta.Author)
 	writeArticleMeta(buf, hugoMeta)
 	if meta.Kind == "note" {
-		writeStringField(buf, "url", "/notes/"+meta.Slug+"/")
 		writeStringField(buf, "layout", "note")
 	}
 }

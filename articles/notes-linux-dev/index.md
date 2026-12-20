@@ -4,6 +4,7 @@ title = "Notes from 'Linux Kernel Development'"
 author = ["Athul Suresh"]
 date = "2020-06-16"
 slug = "notes-linux-dev"
+url = "/posts/notes-linux-dev/"
 article_kind = "essay"
 draft = false
 +++

@@ -4,6 +4,7 @@ title = "Useless Experiments and Regret"
 author = ["Athul Suresh"]
 date = "2026-12-18"
 slug = "useless-experiments-and-regret"
+url = "/notes/useless-experiments-and-regret/"
 article_kind = "note"
 draft = false
 +++

@@ -4,6 +4,7 @@ title = "Let's do everything!"
 author = ["Athul Suresh"]
 date = "2026-09-15"
 slug = "lets-do-everything"
+url = "/notes/lets-do-everything/"
 article_kind = "note"
 draft = false
 +++

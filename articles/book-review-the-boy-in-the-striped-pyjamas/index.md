@@ -4,6 +4,7 @@ title = "Book Review: The Boy in the Striped Pyjamas (Boy in the Striped Pyjamas
 author = ["Athul Suresh"]
 date = "2019-05-04"
 slug = "book-review-the-boy-in-the-striped-pyjamas"
+url = "/posts/book-review-the-boy-in-the-striped-pyjamas/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

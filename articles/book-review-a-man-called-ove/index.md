@@ -4,6 +4,7 @@ title = "Book Review: A Man Called Ove"
 author = ["Athul Suresh"]
 date = "2020-06-29"
 slug = "book-review-a-man-called-ove"
+url = "/posts/book-review-a-man-called-ove/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

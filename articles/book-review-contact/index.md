@@ -4,6 +4,7 @@ title = "Book Review: Contact"
 author = ["Athul Suresh"]
 date = "2020-08-26"
 slug = "book-review-contact"
+url = "/posts/book-review-contact/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

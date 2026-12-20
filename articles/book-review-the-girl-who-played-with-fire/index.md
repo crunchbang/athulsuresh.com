@@ -4,6 +4,7 @@ title = "Book Review: The Girl Who Played with Fire (Millennium #2)"
 author = ["Athul Suresh"]
 date = "2024-12-14"
 slug = "book-review-the-girl-who-played-with-fire"
+url = "/posts/book-review-the-girl-who-played-with-fire/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

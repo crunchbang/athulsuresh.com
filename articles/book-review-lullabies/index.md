@@ -4,6 +4,7 @@ title = "Book Review: Lullabies (Volume 2) (Lang Leav)"
 author = ["Athul Suresh"]
 date = "2015-01-13"
 slug = "book-review-lullabies"
+url = "/posts/book-review-lullabies/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

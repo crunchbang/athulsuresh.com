@@ -26,6 +26,10 @@ func run(args []string) error {
 		return blogsync.Sync(".")
 	case "watch":
 		return blogsync.Watch(".", 500*time.Millisecond)
+	case "check-urls":
+		return blogsync.CheckURLs(".")
+	case "record-urls":
+		return blogsync.RecordURLs(".")
 	case "fetch-book-covers":
 		return blogsync.FetchBookCovers(".")
 	case "import-goodreads":

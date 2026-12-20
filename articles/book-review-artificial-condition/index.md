@@ -4,6 +4,7 @@ title = "Book Review: Artificial Condition (The Murderbot Diaries, #2)"
 author = ["Athul Suresh"]
 date = "2020-03-02"
 slug = "book-review-artificial-condition"
+url = "/posts/book-review-artificial-condition/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

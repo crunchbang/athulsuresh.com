@@ -4,6 +4,7 @@ title = "Book Review: Kafka on the Shore"
 author = ["Athul Suresh"]
 date = "2021-08-29"
 slug = "book-review-kafka-on-the-shore"
+url = "/posts/book-review-kafka-on-the-shore/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"

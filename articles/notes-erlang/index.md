@@ -4,6 +4,7 @@ title = "Notes On Erlang"
 author = ["Athul Suresh"]
 date = "2022-11-23"
 slug = "notes-erlang"
+url = "/posts/notes-erlang/"
 article_kind = "essay"
 tags = ["erlang"]
 draft = false

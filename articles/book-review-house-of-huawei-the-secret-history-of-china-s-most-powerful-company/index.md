@@ -4,6 +4,7 @@ title = "Book Review: House of Huawei: The Secret History of China's Most Powerf
 author = ["Athul Suresh"]
 date = "2025-04-03"
 slug = "book-review-house-of-huawei-the-secret-history-of-china-s-most-powerful-company"
+url = "/posts/book-review-house-of-huawei-the-secret-history-of-china-s-most-powerful-company/"
 article_kind = "review"
 draft = false
 original_source = "Goodreads"
