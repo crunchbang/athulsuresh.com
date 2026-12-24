@@ -13,6 +13,7 @@
 /notes/looped-transformers-latent-space-paper-club/
 /notes/looped-what/
 /notes/notes-from-cme295-lecture-1-transformers/
+/notes/notes-from-micrograd/
 /notes/useless-experiments-and-regret/
 /posts/
 /posts/back-after-hiatus/
